@@ -1,0 +1,15 @@
+# Keep secrets, local state and caches out of the image.
+.env
+*.env
+.env.tmp
+!.env.example
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+chroma_db/
+tests/
+*.log
+.DS_Store

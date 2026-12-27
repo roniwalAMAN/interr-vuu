@@ -1,0 +1,4 @@
+# The backend dependency list lives in backend/requirements.txt (authoritative).
+# This file only forwards to it so `pip install -r requirements.txt` from the
+# repository root installs the same pinned set.
+-r backend/requirements.txt

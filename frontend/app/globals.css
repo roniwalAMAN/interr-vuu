@@ -1,0 +1,459 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import '../telma.css';
+
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Color Tokens — Porcelain Fold Palette ─────────────────────────── */
+/*
+  Source colors from the background:
+    deep:   #061014  (very dark teal-black)
+    mid:    #68a9ba  (steel blue)
+    light:  #e8fbff  (light cyan-white)
+*/
+:root {
+  /* Backgrounds — deep teal-black family */
+  --bg-base:       #070d10;
+  --bg-subtle:     #0b1318;
+  --bg-card:       #0e181e;
+
+  /* Surfaces — stepped dark slate */
+  --surface-1:     #111d24;
+  --surface-2:     #172530;
+  --surface-3:     #1e303d;
+
+  /* Borders — steel blue tints */
+  --border-subtle: rgba(104,169,186,0.08);
+  --border-default:rgba(104,169,186,0.14);
+  --border-strong: rgba(104,169,186,0.26);
+
+  /* Accent — steel blue */
+  --accent:        #68a9ba;
+  --accent-dim:    #4d8fa2;
+  --accent-muted:  rgba(104,169,186,0.12);
+  --accent-glow:   rgba(104,169,186,0.22);
+  --indigo:        #7ec8d8;
+
+  /* Text — cyan-white family */
+  --text-primary:  #e8fbff;
+  --text-secondary:#9dc4ce;
+  --text-muted:    #5a8898;
+
+  /* Status */
+  --success:       #34d399;
+  --warning:       #fbbf24;
+  --danger:        #f87171;
+
+  /* Tailwind compat shims */
+  --background:    200 38% 5%;
+  --foreground:    196 100% 96%;
+  --card:          200 38% 8%;
+  --card-foreground:196 100% 96%;
+  --popover:       200 38% 8%;
+  --popover-foreground:196 100% 96%;
+  --primary:       195 28% 57%;
+  --primary-foreground:200 38% 5%;
+  --secondary:     200 38% 12%;
+  --secondary-foreground:196 50% 80%;
+  --muted:         200 38% 11%;
+  --muted-foreground:200 25% 45%;
+  --accent-tw:     200 38% 15%;
+  --accent-foreground:196 80% 90%;
+  --destructive:   0 72% 51%;
+  --destructive-foreground:0 0% 100%;
+  --border:        200 38% 13%;
+  --input:         200 38% 13%;
+  --ring:          195 28% 57%;
+  --radius:        0.75rem;
+  --font-inter:    'Inter', sans-serif;
+  --font-telma:    'Telma', serif;
+}
+
+/* ─── Reset ────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-inter), 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--surface-3);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent-dim); }
+
+/* ─── Selection ─────────────────────────────────────────────────────── */
+::selection {
+  background: rgba(104,169,186,0.30);
+  color: #e8fbff;
+}
+
+/* ─── Focus ring ─────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ─── Utility Classes ────────────────────────────────────────────────── */
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #e8fbff, #68a9ba);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-cool {
+  background: linear-gradient(135deg, #a8dce8, #68a9ba);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass surfaces */
+.glass {
+  background: rgba(104,169,186,0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+}
+
+.glass-md {
+  background: rgba(104,169,186,0.07);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-default);
+}
+
+/* Glow effects */
+.glow-accent {
+  box-shadow: 0 0 32px rgba(104,169,186,0.15),
+              0 0 0 1px rgba(104,169,186,0.08);
+}
+
+.glow-accent-lg {
+  box-shadow: 0 0 60px rgba(104,169,186,0.22),
+              0 8px 32px rgba(0,0,0,0.5);
+}
+
+/* Keep legacy violet names pointing to new accent so nothing breaks */
+.glow-violet    { box-shadow: 0 0 32px rgba(104,169,186,0.15), 0 0 0 1px rgba(104,169,186,0.08); }
+.glow-violet-lg { box-shadow: 0 0 60px rgba(104,169,186,0.22), 0 8px 32px rgba(0,0,0,0.5); }
+
+/* Surface cards */
+.surface {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+}
+
+.surface-hover {
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.surface-hover:hover {
+  background: var(--surface-2);
+  border-color: var(--border-default);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+  transform: translateY(-1px);
+}
+
+/* ─── Animations ─────────────────────────────────────────────────────── */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+@keyframes pulse-ring {
+  0%   { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(104,169,186,0.4); }
+  70%  { transform: scale(1);    box-shadow: 0 0 0 10px rgba(104,169,186,0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(104,169,186,0); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Animation utilities */
+.animate-fade-in-up   { animation: fadeInUp 0.4s ease forwards; }
+.animate-fade-in      { animation: fadeIn 0.3s ease forwards; }
+.animate-slide-left   { animation: slideInLeft 0.35s ease forwards; }
+.animate-slide-right  { animation: slideInRight 0.35s ease forwards; }
+.animate-spin-slow    { animation: spin-slow 2s linear infinite; }
+.animate-blink        { animation: blink 1.2s ease infinite; }
+
+/* Stagger delays */
+.delay-75  { animation-delay: 75ms; }
+.delay-150 { animation-delay: 150ms; }
+.delay-225 { animation-delay: 225ms; }
+.delay-300 { animation-delay: 300ms; }
+
+/* Shimmer skeleton */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-1) 25%,
+    var(--surface-2) 50%,
+    var(--surface-1) 75%
+  );
+  background-size: 400px 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 8px;
+}
+
+/* Typing dots */
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  animation: blink 1.4s ease infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Progress bar */
+[data-slot="progress-indicator"] {
+  background: linear-gradient(90deg, #4d8fa2, #68a9ba) !important;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Gradient backgrounds ───────────────────────────────────────────── */
+.hero-gradient {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(104,169,186,0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 30% at 80% 20%, rgba(126,200,216,0.08) 0%, transparent 50%),
+    var(--bg-base);
+}
+
+.accent-gradient {
+  background: linear-gradient(135deg, #4d8fa2 0%, #68a9ba 100%);
+}
+
+.accent-gradient-animated {
+  background: linear-gradient(270deg, #68a9ba, #4d8fa2, #7ec8d8, #68a9ba);
+  background-size: 300% 300%;
+  animation: gradient-shift 4s ease infinite;
+}
+
+/* ─── Mobile Responsiveness ──────────────────────────────────────────── */
+
+/* Show sidebar close button on mobile */
+@media (max-width: 767px) {
+  .sidebar-close-btn {
+    display: flex !important;
+  }
+
+  /* Dashboard: full-width padding on small screens */
+  .dash-content {
+    padding: 20px 16px !important;
+  }
+
+  /* Top bar: stack vertically on mobile */
+  .dash-topbar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    margin-bottom: 20px !important;
+  }
+
+  /* Actions row: full width, stretch button */
+  .dash-topbar-actions {
+    width: 100% !important;
+    flex-shrink: unset !important;
+  }
+
+  /* Hide both top-bar action buttons on mobile (Start Interview card already handles this) */
+  .dash-topbar-actions {
+    display: none !important;
+  }
+
+  /* Stat grid: 2 cols on mobile */
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Company grid: 2 col on mobile */
+  .company-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Interview page sidebar: hide on mobile */
+  .interview-sidebar {
+    display: none !important;
+  }
+
+  /* Chat area: full width on mobile */
+  .chat-input-hint {
+    display: none !important;
+  }
+
+  /* Report page: hero card vertical layout on mobile */
+  .report-hero-card {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    padding: 24px 16px !important;
+    gap: 20px !important;
+  }
+
+  .report-hero-header {
+    justify-content: center !important;
+  }
+
+  .report-hero-info p {
+    max-width: 100% !important;
+  }
+
+  .report-hero-info > div:last-child {
+    justify-content: center !important;
+  }
+
+  /* Report page: 2-column grids stack on mobile */
+  .report-grid-2 {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Report page: actions stack on mobile */
+  .report-actions {
+    flex-direction: column !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .company-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .stat-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ─── Print (report "Print / Save PDF") ──────────────────────────────── */
+@media print {
+  :root {
+    --bg-base: #ffffff;
+    --bg-subtle: #ffffff;
+    --bg-card: #ffffff;
+    --surface-1: #ffffff;
+    --surface-2: #f4f7f8;
+    --surface-3: #e3eaed;
+    --text-primary: #0b1318;
+    --text-secondary: #26414c;
+    --text-muted: #4f6b76;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #0b1318 !important;
+  }
+
+  .no-print,
+  .app-sidebar-drawer,
+  .app-sidebar-spacer,
+  .app-mobile-topbar {
+    display: none !important;
+  }
+
+  main {
+    overflow: visible !important;
+  }
+
+  .print-area {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .print-avoid-break,
+  .report-hero-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* ── Voice call ───────────────────────────────────────────────────────────── */
+@keyframes callPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+@keyframes callBreath {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.025); opacity: 1; }
+}
+@keyframes callRing {
+  0% { transform: scale(1); opacity: 0.45; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+@keyframes callCountdown {
+  from { width: 100%; }
+  to { width: 0%; }
+}
+.call-orb-speaking { animation: callPulse 1.1s ease-in-out infinite; }
+.call-orb-listening { animation: callBreath 3.2s ease-in-out infinite; }
+.call-orb-thinking { animation: spin-slow 1.6s linear infinite; }
+.call-ring { animation: callRing 2.4s ease-out infinite; }
+.call-countdown { animation-name: callCountdown; animation-timing-function: linear; animation-fill-mode: forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .call-orb-speaking, .call-orb-listening, .call-orb-thinking, .call-ring { animation: none !important; }
+  .call-countdown { animation-duration: 0.01ms !important; }
+}
